@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ZegoUIKitPrebuilt } from '@zegocloud/zego-uikit-prebuilt';
+import { toast } from 'sonner';
 
 export default function Room() {
   const { roomId } = useParams();
@@ -57,7 +58,7 @@ export default function Room() {
         if (passwordAttempt) setErrorMsg(data.error);
         return;
       }
-      alert(data.error || 'Unable to join room');
+      toast.error(data.error || 'Unable to join room');
       navigate('/dashboard');
       return;
     }
@@ -89,7 +90,7 @@ export default function Room() {
       // Jab host "End Meeting for All" command bheje
       onInRoomCommandReceived: (fromUser, command) => {
         if (command === 'END_MEETING_FOR_ALL') {
-          alert('The host has ended the meeting for everyone.');
+          toast.warning('The host has ended the meeting for everyone.');
           zp.destroy();
           handleLeaveCleanup();
         }
